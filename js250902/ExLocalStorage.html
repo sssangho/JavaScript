@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>안녕하세요, <span id="username">방문자</span>님!</h1>
+    <input type="text" id="nameInput" placeholder="이름을 입력하세요." />
+    <button onclick="saveName()">저장</button>
+
+    <script>
+        window.onload = function () {
+            // alert("나온다");
+            const savedName = localStorage.getItem("username");
+            if (savedName) {
+                document.getElementById("username").textContent = savedName;
+            }
+        };
+
+        // 이름 저장 함수
+        function saveName() {
+            const name = document.getElementById("nameInput").value;
+            if (name) {
+                localStorage.setItem("username", name);
+                document.getElementById("username").textContent = name;
+                alert("이름이 저장되었습니다.");
+            } else {
+                alert("이름을 입력하세요.");
+            }
+        }
+    </script>
+</body>
+
+</html>
